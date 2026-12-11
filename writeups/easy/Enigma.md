@@ -1,9 +1,4 @@
-
----
-
 ### Footprinting y scan
-
-10.129.213.162
 
 Primero lo primero, el escaneo inicial para ver los puertos. 
 
@@ -11,9 +6,12 @@ Primero lo primero, el escaneo inicial para ver los puertos.
 
 
 El puerto **111** ejecuta el servicio `rpcbind` (o tambien portmapper). 
-Su función es actuar como un directorio: cuando un cliente quiere usar un servicio RPC (como NFS), primero le pregunta a `rpcbind` en qué puerto está escuchando ese servicio. `rpcbind` le responde con el número de puerto dinámico que le ha asignado
-El puerto **110** es el estándar para **POP3** (Post Office Protocol version 3). Es un protocolo que se utiliza para **descargar correos electrónicos** desde un servidor. En tu escaneo, el servicio es `Dovecot pop3d`, lo que indica que la máquina tiene un servidor de correo configurado para que los usuarios lean sus mensajes .
+Su función es actuar como un directorio: cuando un cliente quiere usar un servicio RPC (como NFS), primero le pregunta a `rpcbind` en qué puerto está escuchando ese servicio. `rpcbind` le responde con el número de puerto dinámico que le ha asignado.
+
+El puerto **110** es el estándar para **POP3** (Post Office Protocol version 3). Es un protocolo que se utiliza para **descargar correos electrónicos** desde un servidor. En el escaneo, el servicio es `Dovecot pop3d`, lo que indica que la maquina tiene un servidor de correo configurado para que los usuarios lean sus mensajes.
+
 Todos esos puertos (`nlockmgr`, `mountd`, `status`, `nfs_acl`) pertenecen al ecosistema de **NFS** (el puerto base es el **2049**, que también está abierto).
+
 Esto es muy valioso porque NFS se usa para compartir carpetas en red, si esta mal configurado podemos montar las carpetas compartidas y acceder a datos que no deberian poder verse. 
 
 Entonces, agregamos el http a /etc/hosts
@@ -42,8 +40,6 @@ Agregamos la URL a /etc/hosts OTRA VEZ
 
 ![](/Enigma/Pasted_image_20261123172340.png)
 
-Ne3s4rtars78s
-
 En openstamanager vemos la version que es vulnerable a un par de cositas... 
 
 ![](/Enigma/Pasted_image_20261123173237.png)
@@ -52,7 +48,8 @@ En openstamanager vemos la version que es vulnerable a un par de cositas...
 El que nos interesa es el **CVE-2025-69212** para obtener un RCE 
 https://github.com/advisories/GHSA-25fp-8w8p-mx36
 Aca pueden leer sobre este CVE 
-Creo un script en python para practicar y automatizar un poco xd
+Creo un script en python para practicar y automatizar un poco
+
 ```python
 import zipfile
 
@@ -67,8 +64,11 @@ with zipfile.ZipFile('exploit.zip', 'w') as zf:
 ```
 
 ![](/Enigma/Pasted_image_20261123175155.png)
+
 Subimos el archivo en  Sales > Sales invoices > "Importazione FE" 
+
 ![](/Enigma/Pasted_image_20261123175328.png)
+
 Hacemos un curl con un comando y tenemos RCE
 Ahora tenemos que obtener una reverse shell. 
 Ponemos en escucha nc y mandamos otro curl que nos genere la rs
@@ -155,7 +155,7 @@ Buscamos **Variables entre llaves dobles (`{{ ... }}`)**: Estas son las entradas
 
 ![](/Enigma/Pasted_image_20261202125158.png)
 
-Cuales la vulnerabilidad aca
+Cual es la vulnerabilidad
 - **La variable `{{ db_pass }}`**: Es un parámetro que como usuario de la interfaz web de OliveTin, se puede controlar. Puedes escribir lo que quieras en ese campo.
 - **Las comillas simples (`'`):** La contraseña esta encerrada entre comillas simples (`-p'...'`). En Bash, las comillas simples hacen que todo lo que está dentro se trate como texto literal.
 - **El fallo**: OliveTin no escapa ni sanitiza las comillas simples que introducimos. Si envias una comilla simple en el campo `db_pass`, esta **cierra** la comilla simple que abrió el servidor. Todo lo que se escriba después de esa comilla va a ser interpretado por el sistema operativo como un comando nuevo, ejecutado con los privilegios de root (porque OliveTin corre como root).
