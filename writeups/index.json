@@ -1,0 +1,34 @@
+[
+  {
+    "title": "Active",
+    "platform": "HTB",
+    "difficulty": "easy",
+    "os": "Linux",
+    "date": "2026-01-01",
+    "file": "easy/Active.md"
+  },
+  {
+    "title": "Curling",
+    "platform": "HTB",
+    "difficulty": "easy",
+    "os": "Linux",
+    "date": "2026-02-01",
+    "file": "easy/Curling.md"
+  },
+  {
+    "title": "Data",
+    "platform": "HTB",
+    "difficulty": "easy",
+    "os": "Linux",
+    "date": "2026-01-03",
+    "file": "easy/Data.md"
+  },
+  {
+  "title": "Enigma",
+  "platform": "HTB",
+  "difficulty": "easy",
+  "os": "Linux",
+  "date": "2026-11-12",
+  "file": "easy/Enigma.md"
+  }
+]

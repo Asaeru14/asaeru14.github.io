@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Writeups — Portfolio</title>
+
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- External Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+
+  <!-- Application Script -->
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <div class="container">
+    <div class="main-content">
+      <header>
+        <div class="brand" id="goHomeBtn">
+          <span class="brand-dot"></span>
+          <h1>~/asaeru</h1>
+        </div>
+        <span class="subtitle">Writeups</span>
+      </header>
+
+      <section id="listView">
+        <div class="toolbar">
+          <div class="tabs" id="diffTabs">
+            <button class="tab active" data-diff="all">Todas</button>
+            <button class="tab" data-diff="easy">Easy</button>
+            <button class="tab" data-diff="medium">Medium</button>
+            <button class="tab" data-diff="hard">Hard</button>
+          </div>
+          <input type="search" id="searchInput" class="search-input" placeholder="Busqueda..." />
+        </div>
+        <div id="cardsGrid" class="grid"></div>
+        <div id="statusBox" class="status-box hidden"></div>
+      </section>
+
+      <section id="readView" class="hidden">
+        <button id="backBtn" class="back-btn">← Volver</button>
+        <div class="reader-header">
+          <h1 class="reader-title" id="readTitle"></h1>
+          <div class="reader-meta" id="readMeta"></div>
+        </div>
+        <article id="readBody" class="markdown-body"></article>
+      </section>
+    </div>
+
+    <footer>
+      <div class="footer-container">
+        <!--<div class="footer-info">
+          <span class="brand-dot"></span>
+          <span>~/asaeru</span>
+        </div>-->
+        <div class="social-links">
+          <a href="https://www.linkedin.com/in/asael-jara-420442308" target="_blank" rel="noopener noreferrer" class="social-link" title="LinkedIn" aria-label="LinkedIn">
+            <svg width="18" height="18" viewBox="0 0 24 24">
+              <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.25V10.9H6.46M7.86 6.64a1.62 1.62 0 1 0 0 3.24 1.62 1.62 0 0 0 0-3.24z"/>
+            </svg>
+            <span>LinkedIn</span>
+          </a>
+          <a href="https://app.hackthebox.com/public/users/1861307" target="_blank" rel="noopener noreferrer" class="social-link" title="Hack The Box" aria-label="Hack The Box">
+            <svg width="18" height="18" viewBox="0 0 24 24">
+              <path d="M11.996 0L1.779 5.899v12.202l10.217 5.899 10.225-5.899V5.899L11.996 0zm-7.604 7.643l7.604-4.391 7.604 4.391v4.445l-7.604 4.391-7.604-4.391V7.643zm7.604 13.061l-7.604-4.391v-2.091l7.604 4.391 7.604-4.391v2.091l-7.604 4.391z"/>
+            </svg>
+            <span>Hack The Box</span>
+          </a>
+          <a href="https://github.com/asaeru" target="_blank" rel="noopener noreferrer" class="social-link" title="GitHub" aria-label="GitHub">
+            <svg width="18" height="18" viewBox="0 0 24 24">
+              <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+            </svg>
+            <span>GitHub</span>
+          </a>
+        </div>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
