@@ -1,10 +1,4 @@
----
-title: 'Easy Machine | Active'
-description: 'Writeup de la maquina'
-pubDate: 'Jul 13 2026'
-heroImage: ''
-tags: ['Kerberos', 'hashcat', 'nmap']
----
+
 >Active is an easy to medium difficulty machine, which features two very prevalent techniques to gain privileges within an Active Directory environment
 
 

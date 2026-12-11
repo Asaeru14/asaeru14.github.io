@@ -1,10 +1,3 @@
----
-title: 'Easy Machine | Curling'
-description: 'Writeup de la maquina'
-pubDate: 'May 14 2026'
-heroImage: ''
-tags: ['Reverse Shell', 'HexDump', 'Curl']
----
 
 > Curling is an Easy difficulty Linux box which requires a fair amount of enumeration. The password is saved in a file on the web root. The username can be download through a post on the CMS which allows a login. Modifying the php template gives a shell. Finding a hex dump and reversing it gives a user shell. On enumerating running processes a cron is discovered which can be exploited for root.
 
