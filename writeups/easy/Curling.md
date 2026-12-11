@@ -16,15 +16,15 @@ PORT   STATE SERVICE
 ```
 Realizo un segundo escaneo para ver mas detalles de estos puertos: 
 
-![scan](/curling/scan.png)
+![](/curling/scan.png)
 
 Viendo un poco la pagina hosteada en el Apache me doy cuenta que hay un posible super usuario "Floris"
 
-![floris](/curling/floris.png)
+![](/curling/floris.png)
 
 Inspeccionando el HTML me doy cuenta que hay algo comentado 
 
-![secret](/curling/secret.png)
+![](/curling/secret.png)
 
 Voy al path 10.129.66.180/secret.txt y me encuentro algo encodeado en base64
 ```bash
@@ -39,21 +39,21 @@ Curling2018!
 ```
 
 Logueamos con el usuario
-![login](/curling/usuariofloris.png)
+![](/curling/usuariofloris.png)
 
 Vamos directamente a /admin, /administrator o derivados para tener un panel de admin:
 
-![panel](/curling/paneladmin.png)
+![](/curling/paneladmin.png)
 
 Dentro vemos que hay varias secciones, viendo alguna manera de obtener una reverse shell puede ser editando los templates o crear un archivo a los templates.
 Encuentro en internet una reverse shell en [Github](https://github.com/pentestmonkey/php-reverse-shell/blob/master/php-reverse-shell.php)
 
 
-![shell](/curling/shell.png)
+![](/curling/shell.png)
 
 La subimos y  me pongo en escucha con nc y en el navegador vamos a /templates/protostar/shell.php 
 
-![netcat](/curling/ncat.png)
+![](/curling/ncat.png)
 
 Mejoramos la TTY
 
@@ -63,13 +63,13 @@ python3 -c 'import pty; pty.spawn("/bin/bash")'
 
 No puedo ver el user.txt pero puedo ver "password_backup" que es un archivo hexdump (una representacion en texto de datos binarios mostrados en bytes hexadecimales).
 
-![passwd](/curling/password.png)
+![](/curling/password.png)
 
 Averiguando que es encontre que  esos primeros bytes (BZh9) indican que es un archivo comprimido en formato bzip2, la firma es "BZh".
 
 Asi que tengo que reconstruir la contrasena y pasa todo esto, tuve que ver una guia de "0xrick" para poder obtener la password
 
-![rearmado](/curling/rearmado.png)
+![](/curling/rearmado.png)
 
 Lo que paso fue: 
   - xxd recrea el binario desde un hexdump
@@ -102,7 +102,7 @@ url = http://127.0.0.1
 ```
 y un output que es codigo de la pagina principal del comienzo.
 
-![time](/curling/timestamp.png)
+![](/curling/timestamp.png)
 
 Asi que modifico el input a ```url = "file:///root/root.txt"``` para poder leer la root flag. Espero unos segundos para ejecutar
 

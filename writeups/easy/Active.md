@@ -33,16 +33,16 @@ The scan revealed multiple services strongly indicative of a Domain Controller:
 - **135 / 491xx** – RPC
 
 Vemos el 445 abierto asi que enumeramos desde ahi
-![enum](/ActiveImg/enum.png)
+![](/ActiveImg/enum.png)
 
 Pudimos ingresar como Anonymous,
 
 Asi que vamos a probar entrar como anonimo a Replication porque tenemos los permisos de lectura
 
-![smb](/ActiveImg/smb.png)
+![](/ActiveImg/smb.png)
 
 Vemos que hay un directorio active.htb, entramos y vamos a ver que hay en cad aun
-![dir](/ActiveImg/dir.png)
+![](/ActiveImg/dir.png)
 Viendo policies me encuentro con 
 ```bash
 {31B2F340-016D-11D2-945F-00C04FB984F9} D 0 Sat Jul 21 07:37:44 2018 
@@ -51,11 +51,11 @@ Viendo policies me encuentro con
 
 Que son carpetas de GPOs (Group Policy Objects)
 Descargamos Groups.xml
-![gpo](/ActiveImg/gpo.png)
+![](/ActiveImg/gpo.png)
 
 Y es una passowrd GPP 
 
-![gpp](/ActiveImg/gpp.png)
+![](/ActiveImg/gpp.png)
 ```bash
 cpassword="edBSHOwhZLTjt/QS9FeIcJ83mjWA98gw9guKOhJOdcqh+ZGMeXOsQbCpZ3xUjTLfCuNH8pG5aSVYdYw/NglVmQ"
 userName="active.htb\SVC_TGS"
@@ -63,16 +63,16 @@ userName="active.htb\SVC_TGS"
 
 Vamos a ver la forma de desencriptarlo, encontramos una herramienta llamada gpp-decrypt https://github.com/t0thkr1s/gpp-decrypt
 
-![decrypt](/ActiveImg/decrypt.png)
+![](/ActiveImg/decrypt.png)
 
 Asi que entramos al share Users para buscar la flag de usuario en su Desktop
 
-![smblfag](/ActiveImg/sambaflag.png)
+![](/ActiveImg/sambaflag.png)
 
 Es hora de hacer Kerberoasting! 
 Tenemos credenciales validas y kerberos corriendo. Vamos a evaluar SPNs (**buscar cuentas de servicio que tengan un Service Principal Name** asignado).
 
-![kerbo](/ActiveImg/kerbo.png)
+![](/ActiveImg/kerbo.png)
 
 Tenemos un SPN acon admin
 
@@ -80,7 +80,6 @@ Vamos a desencriptarla con hashcat
 ```bash
 hashcat -m 13100 -a 0 kerberoast.txt ~/herramientas/rockyou.txt
 ```
-![hashcat](/ActiveImg/hashcat.png)
+![](/ActiveImg/hashcat.png)
 Vamos a loguearnos con Administrator en el smbclient y obtenemos la root flag q tambien estaba en el Desktop
-![root](/ActiveImg/root.png)
-
+![](/ActiveImg/root.png)
