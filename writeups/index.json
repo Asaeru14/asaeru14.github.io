@@ -30,5 +30,13 @@
   "os": "Linux",
   "date": "2026-11-12",
   "file": "easy/Enigma.md"
+  },
+  {
+  "title": "Connected",
+  "platform": "HTB",
+  "difficulty": "easy",
+  "os": "Linux",
+  "date": "2026-12-12",
+  "file": "easy/Connected.md"
   }
 ]
